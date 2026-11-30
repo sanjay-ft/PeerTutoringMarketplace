@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Skill Exchange and Peer Tutoring Marketplace">
+  <meta name="keywords" content="HTML, CSS, JavaScript, Peer Tutoring, Skill Exchange">
+  <meta name="author" content="First Year CSE Student">
+  <title>Campus SkillSwap | Peer Tutoring Marketplace</title>
+
+  
+  <style>
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0f4f8;
+      color: #222222;
+      margin: 0px;
+      padding: 0px;
+      line-height: 1.5;
+    }
+
+    
+    .header {
+      background-color: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .header h1 {
+      margin: 0px;
+      font-size: 34px;
+      text-shadow: 2px 2px 4px black;
+      letter-spacing: 1px;
+    }
+
+    #timeGreeting {
+      font-size: 18px;
+      color: #fde68a;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    
+    .menu {
+      background-color: #0f172a;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .menu a {
+      display: inline-block;
+      color: white;
+      margin: 5px 12px;
+      padding: 6px 12px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .menu a:hover {
+      background-color: #f59e0b;
+      color: black;
+      transform: scale(1.1);
+    }
+
+    .menu a:active {
+      background-color: yellow;
+    }
+
+    /* Notification Box */
+    .notice-box {
+      background-color: #fef3c7;
+      border-left: 6px solid #f59e0b;
+      padding: 12px 20px;
+      margin: 15px auto;
+      width: 90%;
+      border-radius: 4px;
+    }
+
+   
+    .highlight-notice {
+      background-color: #1e3a8a;
+      color: white;
+      font-size: 18px;
+      border-left: 6px solid #38bdf8;
+    }
+
+    
+    .section-box {
+      background-color: white;
+      width: 90%;
+      margin: 20px auto;
+      padding: 25px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    h2 {
+      color: #1e3a8a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: #334155;
+    }
+
+    
+    .category-checker {
+      background-color: #e0f2fe;
+      padding: 15px;
+      border: 1px dashed #0284c7;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    
+    .filter-bar {
+      background-color: #f8fafc;
+      padding: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      width: 50%;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: 2px solid #94a3b8;
+      border-radius: 4px;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .search-box:focus {
+      width: 100%;
+      background-color: #f0f9ff;
+      border-color: #1e3a8a;
+    }
+
+    
+    .peer-card {
+      display: inline-block;
+      vertical-align: top;
+      width: 30%;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px 1%;
+    }
+
+    .peer-card:hover {
+      border-color: #1e3a8a;
+      background-color: #f8fafc;
+    }
+
+    .badge-teach {
+      background-color: #dcfce7;
+      color: #166534;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .badge-learn {
+      background-color: #dbeafe;
+      color: #1e40af;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .rating-text {
+      color: #d97706;
+      font-weight: bold;
+    }
+
+   
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid #94a3b8;
+    }
+
+    th {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 12px;
+      text-align: center;
+    }
+
+    td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f5f9;
+    }
+
+    tr:hover {
+      background-color: #fde68a;
+    }
+
+    caption {
+      caption-side: bottom;
+      padding-top: 8px;
+      font-style: italic;
+      color: #475569;
+    }
+
+    
+    fieldset {
+      border: 2px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #1e3a8a;
+      padding: 0px 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .inline-label {
+      display: inline;
+      font-weight: normal;
+      margin-right: 15px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=date],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type=radio],
+    input[type=checkbox] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1e3a8a;
+      cursor: pointer;
+    }
+
+    
+    input[type=submit],
+    .btn-action {
+      background-color: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 10px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    input[type=reset],
+    .btn-reset {
+      background-color: #64748b;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 4px 2px;
+    }
+
+    input[type=submit]:hover,
+    .btn-action:hover,
+    .btn-small:hover {
+      background-color: #f59e0b;
+      color: black;
+    }
+
+    
+    .error {
+      color: red;
+      font-size: 14px;
+      display: block;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    
+    .stats-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      display: inline-block;
+      width: 28%;
+      background-color: #e0f2fe;
+      border: 2px solid #0284c7;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 5px 1%;
+      text-align: center;
+    }
+
+    .stat-card p {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin: 5px 0px;
+    }
+
+    details {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+    }
+
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Footer Section */
+    .footer {
+      background-color: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .footer a {
+      color: #f59e0b;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="header">
+    <h1 id="mainHeading" onmouseover="hoverHeading()" onmouseout="normalHeading()">Campus SkillSwap Marketplace</h1>
+    <p>Connect, Teach, and Learn from Fellow University Peers!</p>
+    
+    
+  </div>
+
+ 
+  <div class="menu">
+    <a href="#about">About</a>
+    <a href="#marketplace">Find Peers</a>
+    <a href="#schedule">Weekly Schedule</a>
+    <a href="#createProfile">Create Profile</a>
+    <a href="#requestSession">Request Session</a>
+    <a href="#adminSection">Admin Dashboard</a>
+  </div>
+
+  
+
+  <main>
+
+    
+    <div id="about" class="section-box">
+      <h2>About the <abbr title="Peer-to-Peer">P2P</abbr> Skill Marketplace</h2>
+      <p>
+        Welcome to <strong>Campus SkillSwap</strong>! Our primary objective is to encourage 
+        <em>peer-to-peer learning</em> where students can <mark>teach a skill they know</mark> 
+        and learn a subject they need help with.
+      </p>
+     
+
+      <hr>
+
+      <h3>How It Works & Skill Categories</h3>
+     
+      <ol type="I">
+        <li><strong>Create Your Student Profile</strong>
+          <ul>
+            <li>Enter your university details and contact email.</li>
+            <li>List the skill you can teach and the subject you want to learn.</li>
+          </ul>
+        </li>
+        <li><strong>Explore Popular Exchange Categories</strong>
+          <dl>
+            <dt><b>Programming & Web Tech</b></dt>
+            <dd>- Includes Python, Java, HTML5, CSS3, and JavaScript.</dd>
+            <dt><b>Engineering Mathematics</b></dt>
+            <dd>- Includes Matrices, Differential Calculus, and Linear Systems.</dd>
+            <dt><b>Creative & Soft Skills</b></dt>
+            <dd>- Includes UI/UX Design, Public Speaking, and Video Editing.</dd>
+          </dl>
+        </li>
+        <li><strong>Send a Session Request & Rate Your Peer!</strong></li>
+      </ol>
+
+      
+      <div class="category-checker">
+        <label for="skillCheckSelect"><b>Quick Skill Category Finder (JS Switch):</b> </label>
+        <select id="skillCheckSelect" onchange="checkSkillCategory()">
+          <option value="Python">Python</option>
+          <option value="HTML & CSS">HTML & CSS</option>
+          <option value="Java">Java</option>
+          <option value="Calculus">Engineering Calculus</option>
+          <option value="Matrices">Matrices & Linear Algebra</option>
+          <option value="UI Design">UI/UX Design</option>
+        </select>
+        <button type="button" class="btn-small" onclick="checkSkillCategory()">Check Category</button>
+        <button type="button" class="btn-small" onclick="startSkillQuiz()">Play Number Guessing Warmup (While Loop)</button>
+        <p id="categoryResult"></p>
+      </div>
+    </div>
+
+    
+    <div id="marketplace" class="section-box">
+      <h2>Find a Peer Tutor or Skill Partner</h2>
+      <p>Search by skill name, filter by availability, or use our <strong>Peer Matcher</strong> below:</p>
+
+      
+      
+      <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-box" placeholder="Type a skill to learn (e.g., Python, HTML, Math)..." onkeyup="filterPeers()">
+        <p><small id="searchKeyStatus">Keyboard Status: Ready to type...</small></p>
+
+        <label for="availFilter"><b>Filter by Availability:</b></label>
+        <select id="availFilter" onchange="filterPeers()">
+          <option value="All">All Timings</option>
+          <option value="Weekdays (4 PM - 6 PM)">Weekdays (4 PM - 6 PM)</option>
+          <option value="Weekends (10 AM - 1 PM)">Weekends (10 AM - 1 PM)</option>
+          <option value="Evenings (7 PM - 9 PM)">Evenings (7 PM - 9 PM)</option>
+        </select>
+
+        <button type="button" class="btn-action" onclick="findExactMatch()">Find My Skill Match (Prompt)</button>
+        <button type="button" class="btn-small" onclick="highlightTopTutors()">Highlight Top Tutors (DOM CSS)</button>
+        <button type="button" class="btn-reset" onclick="resetFilters()">Show All Peers</button>
+      </div>
+
+     
+      <div id="peerContainer"></div>
+
+      
+      <div id="objectInspectBox"></div>
+    </div>
+
+    
+    <div id="schedule" class="section-box">
+      <h2>Weekly Peer Study & Exchange Schedule</h2>
+      <p>Join open group skill-exchange rooms in the Central Library or Online:</p>
+
+      <table>
+        <caption>Table 1.1: Open Peer Tutoring & Skill Exchange Timetable — 2026</caption>
+        <thead>
+          <tr>
+            <th rowspan="2">Day</th>
+            <th colspan="2">Afternoon Slots</th>
+            <th rowspan="2">Evening Slot (7:00 – 8:30 PM)</th>
+          </tr>
+          <tr>
+            <th>4:00 – 5:00 PM</th>
+            <th>5:00 – 6:00 PM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Monday</b></td>
+            <td>Python Basics</td>
+            <td>HTML & CSS Lab</td>
+            <td>Engineering Calculus Doubt Session</td>
+          </tr>
+          <tr>
+            <td><b>Wednesday</b></td>
+            <td>Java OOPs</td>
+            <td>JavaScript DOM</td>
+            <td>Matrix & Eigenvalues Practice</td>
+          </tr>
+          <tr>
+            <td><b>Friday</b></td>
+            <td colspan="2">Open Project Coding & Debugging Jam (2 Hours)</td>
+            <td>Public Speaking & Viva Prep</td>
+          </tr>
+          <tr>
+            <td><b>Saturday</b></td>
+            <td>UI/UX & Figma</td>
+            <td>Data Structures</td>
+            <td>Weekly Skill-Swap Meetup</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <div id="createProfile" class="section-box">
+      <h2>Create Your Skill Exchange Profile</h2>
+      <p>Fill out the form below to list your skills in the marketplace. <small>(All fields marked * are required)</small></p>
+
+      <form onsubmit="return addStudentProfile()" onreset="clearProfileErrors()">
+        <fieldset>
+          <legend>Student & Skill Details</legend>
+
+          <label for="stuName">Full Name: *</label>
+          <input type="text" id="stuName" placeholder="Enter your full name" onfocus="highlightInput(this)" onblur="removeHighlight(this)" oninput="liveNamePreview()">
+          <small id="namePreviewText"></small>
+          <span id="nameErr" class="error"></span>
+
+          <label for="stuEmail">University Email: *</label>
+          <input type="text" id="stuEmail" placeholder="example@lpu.in" onfocus="highlightInput(this)" onblur="removeHighlight(this)">
+          <span id="emailErr" class="error"></span>
+
+          <label for="stuAge">Your Age (16 - 30): *</label>
+          <input type="number" id="stuAge" placeholder="e.g., 18">
+          <span id="ageErr" class="error"></span>
+
+          <label for="canTeach">Skill You Can Teach: *</label>
+          <input type="text" id="canTeach" placeholder="e.g., Python, Java, HTML, Calculus">
+          <span id="teachErr" class="error"></span>
+
+          <label for="wantLearn">Subject You Want to Learn: *</label>
+          <input type="text" id="wantLearn" placeholder="e.g., CSS, JavaScript, Matrices">
+          <span id="learnErr" class="error"></span>
+
+          <label for="stuAvail">Preferred Availability:</label>
+          <select id="stuAvail">
+            <option value="Weekdays (4 PM - 6 PM)">Weekdays (4 PM - 6 PM)</option>
+            <option value="Weekends (10 AM - 1 PM)">Weekends (10 AM - 1 PM)</option>
+            <option value="Evenings (7 PM - 9 PM)">Evenings (7 PM - 9 PM)</option>
+          </select>
+
+          <br><br>
+          <label>Session Mode Preference:</label>
+          <input type="radio" id="modeOnline" name="sessionMode" value="Online" checked>
+          <label for="modeOnline" class="inline-label">Online Meet</label>
+          <input type="radio" id="modeCampus" name="sessionMode" value="Campus Library">
+          <label for="modeCampus" class="inline-label">Campus Library</label>
+
+          <br><br>
+          <input type="submit" value="Add My Profile">
+          <input type="reset" value="Reset Form">
+          <p id="profileSuccess" class="success"></p>
+        </fieldset>
+      </form>
+    </div>
+
+    
+    <div id="requestSession" class="section-box">
+      <h2>Send a Tutoring / Skill-Exchange Request</h2>
+      <p>Use this form to schedule a session with a peer tutor:</p>
+
+      <form onsubmit="return submitSessionRequest()">
+        <fieldset>
+          <legend>Session Scheduling Form</legend>
+
+          <label for="reqSender">Your Name: *</label>
+          <input type="text" id="reqSender" placeholder="Enter your name">
+
+          <label for="reqPeerSelect">Select Peer Tutor: *</label>
+          <select id="reqPeerSelect">
+            
+          </select>
+
+          <label for="reqTopic">Skill / Topic for Session: *</label>
+          <input type="text" id="reqTopic" placeholder="e.g., HTML Tables & Forms">
+
+          <label for="reqDate">Preferred Date: *</label>
+          <input type="date" id="reqDate">
+
+          <label for="reqMsg">Message / Study Goals:</label>
+          <textarea id="reqMsg" rows="3" cols="40" placeholder="Write what you want to cover in this session..." onkeydown="countMessageChars()" onkeyup="countMessageChars()"></textarea>
+          <small id="charCountText">Characters typed: 0</small>
+
+          <br><br>
+          <input type="checkbox" id="reqAgree" checked>
+          <label for="reqAgree" class="inline-label">I agree to follow peer tutoring guidelines</label>
+
+          <br><br>
+          <input type="submit" value="Send Session Request">
+          <p id="reqFeedback" class="success"></p>
+        </fieldset>
+      </form>
+    </div>
+
+    
+    <div id="adminSection" class="section-box">
+      <h2>Admin & Session Management Dashboard</h2>
+      <p>Track platform statistics, manage sent tutoring requests, and check DOM document info.</p>
+
+      
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3>Total Registered Peers</h3>
+          <p id="statTotalPeers">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Active Session Requests</h3>
+          <p id="statTotalRequests">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Completed Exchanges</h3>
+          <p id="statCompleted">12</p>
+        </div>
+      </div>
+
+      <h3>Recent Tutoring & Skill-Exchange Requests</h3>
+      <table id="requestsTable">
+        <thead>
+          <tr>
+            <th>Requester Name</th>
+            <th>Peer Tutor</th>
+            <th>Skill / Topic</th>
+            <th>Preferred Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="requestsTableBody">
+          
+        </tbody>
+      </table>
+
+      <br>
+      
+      <button type="button" class="btn-small" onclick="showDocumentInfo()">Show DOM Document Info (Admin Check)</button>
+      <div id="docInfoBox"></div>
+
+      <hr>
+
+      
+      <h3>Frequently Asked Questions (FAQ)</h3>
+      <details>
+        <summary>Is Campus SkillSwap free for university students?</summary>
+        <p>Yes! It is a 100% free peer-to-peer knowledge exchange platform where students help each other.</p>
+      </details>
+      <details>
+        <summary>How do ratings work?</summary>
+        <p>After a tutoring session, you can click the "Rate Peer" button on a student's card and enter a rating from 1 to 5.</p>
+      </details>
+    </div>
+
+  </main>
+
+ 
+  <div class="footer">
+    <address>
+      Developed by First-Year CSE Student | Contact Support: <a href="mailto:skillswap@university.edu">skillswap@university.edu</a> | Helpline: <a href="tel:+919876543210">+91 98765-43210</a>
+    </address>
+    <p><small>© 2026 Campus SkillSwap Marketplace. Built using HTML, CSS & JavaScript.</small></p>
+  </div>
+
+  
+  <script>
+   
+    let completedCount = 12;
+
+    const peersList = [
+      {
+        id: 1,
+        name: "Akhil Naidu",
+       
+        age: 18,
+        canTeach: "Python",
+        wantLearn: "HTML & CSS",
+        availability: "Weekdays (4 PM - 6 PM)",
+        mode: "Online",
+        rating: 4.8,
+       
+        getSummary: function() {
+          return this.name + " teaches " + this.canTeach + " and wants to learn " + this.wantLearn + ".";
+        }
+      },
+      {
+        id: 2,
+        name: "Birendara Singh Pal",
+        
+        age: 18,
+        canTeach: "HTML & CSS",
+        wantLearn: "Java",
+        availability: "Weekends (10 AM - 1 PM)",
+        mode: "Campus Library",
+        rating: 4.9,
+        getSummary: function() {
+          return this.name + " teaches " + this.canTeach + " and wants to learn " + this.wantLearn + ".";
+        }
+      },
+      {
+        id: 3,
+        name: "Sanjay",
+        
+        age: 18,
+        canTeach: "Engineering Calculus",
+        wantLearn: "Python",
+        availability: "Evenings (7 PM - 9 PM)",
+        mode: "Online",
+        rating: 4.6,
+        getSummary: function() {
+          return this.name + " teaches " + this.canTeach + " and wants to learn " + this.wantLearn + ".";
+        }
+      
+     
+      }
+    ];
+
+    const sessionRequests = [
+      {
+        sender: "Vikram Kumar",
+        tutor: "Akhil Naidu",
+        topic: "Python Loops & Functions",
+        date: "2026-11-20",
+        status: "Pending"
+      }
+    ];
+
+    
+    window.onload = function() {
+      showTimeGreeting();
+      displayPeers(peersList);
+      populateTutorDropdown();
+      displayRequests();
+      updateDashboardStats();
+    };
+
+    function showTimeGreeting() {
+      const hour = new Date().getHours();
+      const dayNumber = new Date().getDay();
+      let greeting = "";
+      let dayName = "";
+
+      if (hour < 12) {
+        greeting = "Good Morning";
+      } else if (hour < 18) {
+        greeting = "Good Afternoon";
+      } else {
+        greeting = "Good Evening";
+      }
+
+      switch (dayNumber) {
+        case 0: dayName = "Sunday"; break;
+        case 1: dayName = "Monday"; break;
+        case 2: dayName = "Tuesday"; break;
+        case 3: dayName = "Wednesday"; break;
+        case 4: dayName = "Thursday"; break;
+        case 5: dayName = "Friday"; break;
+        case 6: dayName = "Saturday"; break;
+        default: dayName = "Study Day";
+      }
+
+      document.getElementById("timeGreeting").innerHTML =
+        greeting + ", Students! Today is " + dayName + " — Happy Peer Learning!";
+    }
+
+    
+    function displayPeers(listToRender) {
+      const container = document.getElementById("peerContainer");
+      let cardsHTML = "";
+
+      if (listToRender.length === 0) {
+        container.innerHTML = "<p><b>No matching peers found. Try a different skill or timing!</b></p>";
+        return;
+      }
+
+      for (let i = 0; i < listToRender.length; i++) {
+        let peer = listToRender[i];
+
+       
+        let mentorBadge = (peer.rating >= 4.8) ? "Top Rated Mentor" : "Active Peer Tutor";
+
+        cardsHTML += "<div class='peer-card'>";
+        cardsHTML += "<h3>" + peer.name + " <small>(" + peer.age + " yrs)</small></h3>";
+        cardsHTML += "<p><small><i>Status: " + mentorBadge + "</i></small></p>";
+        cardsHTML += "<p><b>Can Teach:</b> <span class='badge-teach'>" + peer.canTeach + "</span></p>";
+        cardsHTML += "<p><b>Wants to Learn:</b> <span class='badge-learn'>" + peer.wantLearn + "</span></p>";
+        cardsHTML += "<p><b>Availability:</b> " + peer.availability + "</p>";
+        cardsHTML += "<p><b>Preferred Mode:</b> " + peer.mode + "</p>";
+        cardsHTML += "<p class='rating-text'>Peer Rating: " + peer.rating + " / 5.0</p>";
+        cardsHTML += "<button type='button' class='btn-small' onclick='quickRequest(" + i + ")'>Request Session</button> ";
+        cardsHTML += "<button type='button' class='btn-small' onclick='ratePeer(" + i + ")'>Rate Peer</button> ";
+        cardsHTML += "<button type='button' class='btn-small' onclick='inspectPeerObject(" + i + ")'>Inspect Info</button>";
+        cardsHTML += "</div>";
+      }
+
+      container.innerHTML = cardsHTML;
+    }
+
+   
+    function inspectPeerObject(index) {
+      const peer = peersList[index];
+      const inspectBox = document.getElementById("objectInspectBox");
+
+     
+      inspectBox.style.cssText = "background-color: #e0f2fe; border: 2px solid #1e3a8a; padding: 15px; margin-top: 15px; border-radius: 6px;";
+
+      let detailsText = "<b>Peer Object Details (Using <code>for...in</code> loop & <code>typeof</code>):</b><br>";
+      detailsText += "<i>Summary Method Output:</i> " + peer.getSummary() + "<br><br>";
+
+      for (let key in peer) {
+        if (typeof peer[key] !== "function") {
+          detailsText += "<b>" + key + "</b> (" + typeof peer[key] + "): " + peer[key] + " | ";
+        }
+      }
+
+      inspectBox.innerHTML = detailsText;
+    }
+
+    
+    function filterPeers() {
+      const searchText = document.getElementById("searchInput").value.trim().toLowerCase();
+      const selectedAvail = document.getElementById("availFilter").value;
+
+     
+      const keyStatus = document.getElementById("searchKeyStatus");
+      if (searchText === "") {
+        keyStatus.innerText = "Keyboard Status: Showing all matching peers.";
+      } else {
+        keyStatus.innerText = "Keyboard Status: Searching for '" + searchText + "'...";
+      }
+
+      const filteredList = [];
+
+      for (let i = 0; i < peersList.length; i++) {
+        let peer = peersList[i];
+        let teachLower = peer.canTeach.toLowerCase();
+        let learnLower = peer.wantLearn.toLowerCase();
+        let nameLower = peer.name.toLowerCase();
+
+        let matchesSearch = false;
+        if (searchText === "" || teachLower.indexOf(searchText) !== -1 || learnLower.indexOf(searchText) !== -1 || nameLower.indexOf(searchText) !== -1) {
+          matchesSearch = true;
+        }
+
+        let matchesAvail = false;
+        if (selectedAvail === "All" || peer.availability === selectedAvail) {
+          matchesAvail = true;
+        }
+
+        if (matchesSearch && matchesAvail) {
+          filteredList.push(peer);
+        }
+      }
+
+      displayPeers(filteredList);
+    }
+
+    
+    const resetFilters = () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("availFilter").value = "All";
+      document.getElementById("objectInspectBox").innerHTML = "";
+      document.getElementById("objectInspectBox").style.cssText = "";
+      displayPeers(peersList);
+      updateNotification("Filters reset. Showing all " + peersList.length + " student profiles.");
+    };
+
+    
+    function highlightTopTutors() {
+      const allCards = document.querySelectorAll(".peer-card");
+      for (let i = 0; i < allCards.length; i++) {
+        if (peersList[i] && peersList[i].rating >= 4.8) {
+          allCards[i].style.border = "3px solid #f59e0b";
+          allCards[i].style.backgroundColor = "#fffbeb";
+        }
+      }
+      updateNotification("Highlighted all Top Rated Mentors (Rating 4.8 and above)!");
+    }
+
+    
+    function findExactMatch() {
+      let userSkill = prompt("Enter the skill/subject you want to learn (e.g., Python, HTML, Java, Calculus):", "Python");
+
+      if (userSkill == null || userSkill.trim() === "") {
+        alert("Search cancelled by user.");
+        return;
+      }
+
+      let searchClean = userSkill.trim().toLowerCase();
+      let matchedPeers = [];
+
+      for (let i = 0; i < peersList.length; i++) {
+        if (peersList[i].canTeach.toLowerCase().indexOf(searchClean) !== -1) {
+          matchedPeers.push(peersList[i]);
+        }
+      }
+
+      displayPeers(matchedPeers);
+      updateNotification("Showing peer matches who can teach: " + userSkill);
+    }
+
+    
+    
+    function startSkillQuiz() {
+      const secretNumber = Math.ceil(Math.random() * 5);
+      let guess = 0;
+
+      while (guess !== secretNumber) {
+        let userInput = prompt("Quick Brain Warmup! Guess the secret number between 1 and 5 (or click Cancel to exit):");
+
+        if (userInput === null) {
+          alert("Game exited!");
+          break; 
+        }
+
+        guess = parseInt(userInput);
+
+        if (guess === secretNumber) {
+          alert("Correct! The secret number was " + secretNumber + ". You are ready to learn!");
+        } else if (guess > secretNumber) {
+          alert("Too high! Try again.");
+        } else if (guess < secretNumber) {
+          alert("Too low! Try again.");
+        } else {
+          alert("Please enter a valid number.");
+        }
+      }
+    }
+
+    
+    function checkSkillCategory() {
+      const skill = document.getElementById("skillCheckSelect").value;
+      const resultPara = document.getElementById("categoryResult");
+      let message = "";
+      let textColor = "";
+
+      switch (skill) {
+        case "Python":
+        case "Java":
+        case "HTML & CSS":
+          message = skill + " belongs to the Computer Science & Web Development category!";
+          textColor = "blue";
+          break;
+        case "Calculus":
+        case "Matrices":
+          message = skill + " belongs to the Engineering Mathematics category!";
+          textColor = "darkgreen";
+          break;
+        case "UI Design":
+          message = skill + " belongs to the Creative & Design category!";
+          textColor = "purple";
+          break;
+        default:
+          message = "General University Skill Category.";
+          textColor = "black";
+      }
+
+      resultPara.innerHTML = "<b>Result:</b> " + message;
+      resultPara.style.color = textColor;
+    }
+
+   
+    function formatWelcomeMessage(studentName = "Guest Student") {
+      return "Welcome aboard, " + studentName + "! Your profile is now live.";
+    }
+
+    function addStudentProfile() {
+      clearProfileErrors();
+
+      const name = document.getElementById("stuName").value.trim();
+      const email = document.getElementById("stuEmail").value.trim();
+      const ageVal = document.getElementById("stuAge").value.trim();
+      const canTeach = document.getElementById("canTeach").value.trim();
+      const wantLearn = document.getElementById("wantLearn").value.trim();
+      const availability = document.getElementById("stuAvail").value;
+
+      let selectedMode = "Online";
+      if (document.getElementById("modeCampus").checked) {
+        selectedMode = "Campus Library";
+      }
+
+     
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      let valid = true;
+
+      if (!name) {
+        document.getElementById("nameErr").innerText = "Full Name is required.";
+        valid = false;
+      }
+
+      if (!email) {
+        document.getElementById("emailErr").innerText = "Email is required.";
+        valid = false;
+      } else if (!emailRegex.test(email)) {
+        document.getElementById("emailErr").innerText = "Please enter a valid email address (e.g., student@lpu.in).";
+        valid = false;
+      }
+
+      const age = ageVal === "" ? NaN : Number(ageVal);
+      if (Number.isNaN(age)) {
+        document.getElementById("ageErr").innerText = "Age is required.";
+        valid = false;
+      } else if (age < 16 || age > 30) {
+        document.getElementById("ageErr").innerText = "Student age must be between 16 and 30.";
+        valid = false;
+      }
+
+      if (!canTeach) {
+        document.getElementById("teachErr").innerText = "Please enter a skill you can teach.";
+        valid = false;
+      }
+
+      if (!wantLearn) {
+        document.getElementById("learnErr").innerText = "Please enter a subject you want to learn.";
+        valid = false;
+      }
+
+      if (valid) {
+        const newStudent = {
+          id: peersList.length + 1,
+          name: name,
+          email: email,
+          age: age,
+          canTeach: canTeach,
+          wantLearn: wantLearn,
+          availability: availability,
+          mode: selectedMode,
+          rating: 5.0,
+          getSummary: function() {
+            return this.name + " teaches " + this.canTeach + " and wants to learn " + this.wantLearn + ".";
+          }
+        };
+
+        peersList.push(newStudent);
+        displayPeers(peersList);
+        populateTutorDropdown();
+        updateDashboardStats();
+
+        document.getElementById("profileSuccess").innerText = formatWelcomeMessage(name);
+        updateNotification("New student peer joined: " + name + " (Teaches " + canTeach + ")");
+      }
+
+      return false; 
+    }
+
+    function clearProfileErrors() {
+      document.getElementById("nameErr").innerText = "";
+      document.getElementById("emailErr").innerText = "";
+      document.getElementById("ageErr").innerText = "";
+      document.getElementById("teachErr").innerText = "";
+      document.getElementById("learnErr").innerText = "";
+      document.getElementById("profileSuccess").innerText = "";
+      document.getElementById("namePreviewText").innerText = "";
+    }
+
+    
+    function highlightInput(element) {
+      element.style.backgroundColor = "#fef9c3";
+    }
+
+    function removeHighlight(element) {
+      element.style.backgroundColor = "white";
+    }
+
+    function liveNamePreview() {
+      const currentName = document.getElementById("stuName").value;
+      document.getElementById("namePreviewText").innerText = "Typing profile for: " + currentName;
+    }
+
+    function countMessageChars() {
+      const msg = document.getElementById("reqMsg").value;
+      document.getElementById("charCountText").innerText = "Characters typed: " + msg.length;
+    }
+
+    
+    function hoverHeading() {
+      document.getElementById("mainHeading").style.color = "#fde68a";
+    }
+
+    function normalHeading() {
+      document.getElementById("mainHeading").style.color = "white";
+    }
+
+    
+    let isDarkNotice = false;
+    function toggleNoticeStyle() {
+      const bar = document.getElementById("notificationBar");
+      if (!isDarkNotice) {
+        bar.classList.add("highlight-notice");
+        isDarkNotice = true;
+      } else {
+        bar.classList.remove("highlight-notice");
+        isDarkNotice = false;
+      }
+    }
+
+    
+    function populateTutorDropdown() {
+      const selectBox = document.getElementById("reqPeerSelect");
+      let optionsHTML = "";
+
+      for (let i = 0; i < peersList.length; i++) {
+        optionsHTML += "<option value='" + peersList[i].name + "'>" + peersList[i].name + " (" + peersList[i].canTeach + ")</option>";
+      }
+      selectBox.innerHTML = optionsHTML;
+    }
+
+    function quickRequest(peerIndex) {
+      const peer = peersList[peerIndex];
+      const confirmReq = confirm("Do you want to send a skill-exchange request to " + peer.name + " for " + peer.canTeach + "?");
+
+      if (confirmReq) {
+        const senderName = prompt("Please enter your name to send the request:", "Student");
+        if (senderName != null && senderName.trim() !== "") {
+          sessionRequests.push({
+            sender: senderName.trim(),
+            tutor: peer.name,
+            topic: peer.canTeach,
+            date: "Upcoming Slot",
+            status: "Pending"
+          });
+          displayRequests();
+          updateDashboardStats();
+          updateNotification("Request sent to " + peer.name + " by " + senderName + "!");
+          alert("Session request sent to " + peer.name + "!");
+        }
+      }
+    }
+
+    function ratePeer(peerIndex) {
+      const peer = peersList[peerIndex];
+      const ratingInput = prompt("Rate " + peer.name + "'s tutoring from 1 to 5:", "5");
+
+      if (ratingInput != null && ratingInput !== "") {
+        let score = Number(ratingInput);
+        if (score >= 1 && score <= 5) {
+          let newRating = ((peer.rating + score) / 2).toFixed(1);
+          peersList[peerIndex].rating = Number(newRating);
+          displayPeers(peersList);
+          alert("Thank you! " + peer.name + "'s updated rating is " + newRating + " / 5.0");
+        } else {
+          alert("Invalid rating! Please enter a number between 1 and 5.");
+        }
+      }
+    }
+
+    function submitSessionRequest() {
+      const sender = document.getElementById("reqSender").value.trim();
+      const tutor = document.getElementById("reqPeerSelect").value;
+      const topic = document.getElementById("reqTopic").value.trim();
+      const date = document.getElementById("reqDate").value;
+      const agree = document.getElementById("reqAgree").checked;
+
+      if (!sender || !topic || !date) {
+        alert("Please fill in Your Name, Topic, and Preferred Date!");
+        return false;
+      }
+
+      if (!agree) {
+        alert("Please agree to the peer tutoring guidelines.");
+        return false;
+      }
+
+      sessionRequests.push({
+        sender: sender,
+        tutor: tutor,
+        topic: topic,
+        date: date,
+        status: "Pending"
+      });
+
+      displayRequests();
+      updateDashboardStats();
+      document.getElementById("reqFeedback").innerText = "Session request sent to " + tutor + " for " + date + "!";
+      updateNotification("New session scheduled with " + tutor + " on " + date);
+      return false;
+    }
+
+    
+    function displayRequests() {
+      const tbody = document.getElementById("requestsTableBody");
+      tbody.innerHTML = "";
+
+      for (let i = 0; i < sessionRequests.length; i++) {
+        let req = sessionRequests[i];
+
+        
+        const tr = document.createElement("tr");
+
+        tr.innerHTML =
+          "<td>" + req.sender + "</td>" +
+          "<td>" + req.tutor + "</td>" +
+          "<td>" + req.topic + "</td>" +
+          "<td>" + req.date + "</td>" +
+          "<td><b>" + req.status + "</b></td>" +
+          "<td>" +
+          "<button type='button' class='btn-small' onclick='acceptRequest(" + i + ")'>Accept</button> " +
+          "<button type='button' class='btn-small' onclick='removeRequestRow(this, " + i + ")'>Delete</button>" +
+          "</td>";
+
+        tbody.appendChild(tr);
+      }
+    }
+
+    function acceptRequest(index) {
+      if (sessionRequests[index].status !== "Accepted") {
+        sessionRequests[index].status = "Accepted";
+        completedCount++;
+      }
+      displayRequests();
+      updateDashboardStats();
+      updateNotification("Session request for " + sessionRequests[index].topic + " was Accepted!");
+    }
+
+   
+    function removeRequestRow(buttonElement, index) {
+      const row = buttonElement.parentElement.parentElement;
+      row.remove();
+      sessionRequests.splice(index, 1);
+      displayRequests();
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById("statTotalPeers").innerText = peersList.length;
+      document.getElementById("statTotalRequests").innerText = sessionRequests.length;
+      document.getElementById("statCompleted").innerText = completedCount;
+    }
+
+    function updateNotification(message) {
+      document.getElementById("notifText").innerText = message;
+    }
+
+    
+    function showDocumentInfo() {
+      const infoBox = document.getElementById("docInfoBox");
+      infoBox.style.padding = "10px";
+      infoBox.style.marginTop = "10px";
+      infoBox.style.border = "1px solid #1e3a8a";
+      infoBox.style.backgroundColor = "#f8fafc";
+
+      infoBox.innerHTML =
+        "<b>DOM Document Properties (Lecture 37):</b><br>" +
+        "Page Title (document.title): " + document.title + "<br>" +
+        "Page URL (document.URL): " + document.URL + "<br>" +
+        "Total Forms on Page (document.forms.length): " + document.forms.length + "<br>" +
+        "Total Links on Page (document.links.length): " + document.links.length;
+    }
+  </script>
+</body>
+</html>
